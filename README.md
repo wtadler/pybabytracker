@@ -547,6 +547,8 @@ To cut a release:
 2. Tag that commit with the same version and push the tag: `git tag v0.2.0 && git push origin v0.2.0`.
    The workflow fails before building if the tag and `_version.py` disagree
    (`python scripts/check_version.py v0.2.0` runs the same check locally).
+3. Approve the `pypi` deployment on the workflow run. The environment waits for @wtadler, and
+   only he can push tags.
 
 One-time setup, done on PyPI and in GitHub before the first tag:
 
