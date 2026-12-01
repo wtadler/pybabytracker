@@ -27,15 +27,16 @@ uv venv --python 3.12 && uv pip install -e ".[dev]"
 pytest && mypy && ruff check . && ruff format --check .
 ```
 
-CI runs the same checks on Python 3.12, 3.13, and 3.14.
+CI runs the same checks on Python 3.12, 3.13, and 3.14. Every change to `main` goes through a
+pull request that needs an approval from @wtadler, and only he pushes release tags.
 
 ## Versions
 
 - **Patch** (0.5.1): bug fixes, including a new exception that subclasses an existing one.
 - **Minor** (0.6.0): new record types, new writes, and anything that changes behavior callers
   rely on.
-- **1.0** comes once Home Assistant core depends on the library, when its public API should stay
-  stable.
+- **1.0** comes once the public API should stay stable. (It used to wait on Home Assistant core
+  depending on the library, but core stopped taking new integrations on December 1, 2026.)
 
 Releases batch several changes rather than following each pull request. The steps are under
 "Release" in the [README](README.md#release).
